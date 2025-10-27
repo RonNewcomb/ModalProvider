@@ -8,8 +8,8 @@
 - Less than 150 lines of code!
 - Includes modal-on-modal action!
 
-```typescript
-const modalResult = await modal<YourReturnType>(X => <YourComponent onClick={X} />);
+```tsx
+const modalResult = await modal<YourReturnType>(close => <YourComponent onClick={close} />);
 ```
 
 ## Example
@@ -27,7 +27,7 @@ Now you can call your form from anywhere _in a single line_. No more `useState(s
 
 ```tsx
 export function SomewhereComponent() {
- const [recordName, setRecordName] = useState("et cetera");
+  const [recordName, setRecordName] = useState("et cetera");
 
   const clickHandler = async () => {
     const newName = await renameModal(recordName); // pops modal, gets answer
@@ -91,7 +91,7 @@ The `exitClassName` works with `msDismissDelay`. It accepts a string, the css cl
 
 ## Details
 
-The `<ModalProvider/>` only renders once (assuming, of course, nothing upwind of it causes everything to do so). The individual modals also tend to render only when a modal is first started or just finished. You don't have to worry about entire app re-renders from popping modals.
+The `<ModalProvider/>` only renders once, assuming nothing upwind of it causes everything to do so. The individual modals also tend to render only when a modal is first started or just finished. You don't have to worry about entire app re-renders from popping modals.
 
 It autofocuses the first focusable element in the modal.
 
@@ -185,13 +185,3 @@ function MultipleChoice({ ask, answers, onSelect }: MultipleChoiceProps) {
   );
 }
 ```
-
-## React + TypeScript + Vite
-
-This template provides a minimal setup to get React working in Vite with HMR.
-
-`npm create vite@latest my-react-app -- --template react-ts`
-
-`npm install`
-
-`npm run dev`
