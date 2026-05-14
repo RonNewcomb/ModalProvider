@@ -21,7 +21,7 @@ const defaultModalStyle: CSSProperties = {
   position: "fixed",
   top: "50%",
   left: "50%",
-  translate: "-50%",
+  translate: "-50% -50%",
 };
 
 const focusable = "input,select,textarea,button,a[href],[tabindex]:not([tabindex='-1'])";
@@ -30,7 +30,7 @@ const focusable = "input,select,textarea,button,a[href],[tabindex]:not([tabindex
 
 export interface ModalProviderProps {
   /** without background color the modal will default to transparent backing */
-  backgroundColor: CSSProperties["backgroundColor"] | "";
+  backgroundColor?: CSSProperties["backgroundColor"] | "";
   /** style used on the modal itself. Accepts a function which gives the values it was going to use. */
   style?: CSSProperties | ((old: CSSProperties) => CSSProperties);
   /** css classes to place on the modal */
@@ -50,7 +50,7 @@ export interface ModalProviderProps {
  * Uses a separate component to avoid re-rendering App.
  */
 export function ModalProvider({ children, ...props }: PropsWithChildren<ModalProviderProps>) {
-  console.log("ModalProvider");
+  // console.log("ModalProvider");
   return (
     <modal-provider>
       {children}
@@ -63,7 +63,7 @@ export function ModalProvider({ children, ...props }: PropsWithChildren<ModalPro
  * split off from ModalProvider so when pop happens ModalProvider is not re-rendered, only this is
  */
 function ModalsList({ msDismissDelay, style, className, overlayClassName, overlayStyle, backgroundColor, exitClassName }: ModalProviderProps) {
-  console.log("ModalsList");
+  // console.log("ModalsList");
   const [modals, setModals] = useState<ReactNode[]>([]);
 
   setOpenModals = setModals;
